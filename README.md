@@ -1,16 +1,13 @@
-# Julian Vale — Artist Showcase Website
+# Julian Vale — Mobile-Dedicated Artist Showcase Website
 
-A clean, 4-page artist showcase website built with vanilla **HTML, CSS, and JavaScript** featuring:
+A mobile-first, 4-page artist showcase website built with vanilla **HTML, CSS, and JavaScript** featuring:
 
-- **Empty image spaces** ready for the real artist's photos and artworks (all demo images removed)
-- **About the Artist** featured on both `index.html` and `contact.html`
-- **Actual social media app icons** (WhatsApp, Instagram, Email, Call) — no raw phone numbers, emails, or handles displayed on screen
-- **Dark / Light theme toggle** with sun/moon icon in the header (saved in `localStorage`)
-
-## Setup
-
-1. **Add your images:** Place your photos inside `images/` and replace the `.img-placeholder` blocks in the HTML files with `<img src="images/your-file.jpg" alt="..." class="art-img" />` (and fill in `data-src="images/your-file.jpg"` on gallery cards).
-2. **Connect the real artist:** Open `script.js` and edit `ARTIST_CONTACT` at the top with the real email, WhatsApp number, and Instagram username. All social app icon buttons update automatically.
+- **Mobile-Dedicated Layout:** Single-column reading flow, 2×2 social app icon grid, slide-down mobile menu drawer (`48px` touch targets), and touch-swipe lightbox navigation
+- **Ink Brush Scroll Effect:** Top calligraphy-tip ink brush bar that paints across the screen as you scroll
+- **Scroll Text Reveal:** Headings, eyebrows, and descriptions reveal smoothly as they enter the viewport
+- **Tap / Click Ink Burst:** Organic ink-drop particle burst on every button, filter, social icon, and card tap
+- **About the Artist & Empty Image Spaces:** Ready for your real artwork and portrait photos inside `images/`
+- **Actual Social Media App Icons:** WhatsApp, Instagram, Email, and Call icons wired via `ARTIST_CONTACT` in `script.js` (no raw numbers/emails displayed)
 
 ## Deploy on Vercel
 
