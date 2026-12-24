@@ -1,7 +1,7 @@
 /* ==========================================================================
    JULIAN VALE — Interactive Gallery Engine
-   Handles B&W/Dark Theme, Noir/Color Mode, Accent Swatches, Filters,
-   Lightbox Viewer, Pre-filled Inquiries, and Scroll Reveal.
+   Handles Dark/Light Theme Toggle, Filters, Lightbox Viewer,
+   Pre-filled Inquiries, and Scroll Reveal.
    ========================================================================== */
 
 (function () {
@@ -9,42 +9,27 @@
 
   const STORAGE_KEYS = {
     theme: 'jv_theme',
-    color: 'jv_color_mode',
-    accent: 'jv_accent',
     waitlist: 'jv_drop_waitlist',
   };
 
   const root = document.documentElement;
 
   /* ------------------------------------------------------------------------
-     1. Theme, Noir/Color Mode & Accent Persistence
+     1. Dark / Light Theme Persistence
      ------------------------------------------------------------------------ */
   const state = {
     theme: localStorage.getItem(STORAGE_KEYS.theme) || 'light',
-    color: localStorage.getItem(STORAGE_KEYS.color) || 'noir',
-    accent: localStorage.getItem(STORAGE_KEYS.accent) || 'mono',
   };
 
-  function applyPreferences() {
+  function applyTheme() {
     root.setAttribute('data-theme', state.theme);
-    root.setAttribute('data-color', state.color);
-    root.setAttribute('data-accent', state.accent);
+    const isDark = state.theme === 'dark';
 
     document.querySelectorAll('[data-toggle-theme]').forEach((btn) => {
-      const isDark = state.theme === 'dark';
-      btn.textContent = isDark ? 'Light' : 'Dark';
+      const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
       btn.setAttribute('aria-pressed', String(isDark));
-    });
-
-    document.querySelectorAll('[data-toggle-color]').forEach((btn) => {
-      const isColor = state.color === 'color';
-      btn.textContent = isColor ? 'B&W' : 'Color';
-      btn.classList.toggle('is-active', isColor);
-      btn.setAttribute('aria-pressed', String(isColor));
-    });
-
-    document.querySelectorAll('[data-set-accent]').forEach((dot) => {
-      dot.classList.toggle('is-active', dot.dataset.setAccent === state.accent);
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
     });
   }
 
@@ -64,40 +49,15 @@
     toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
   }
 
-  applyPreferences();
+  applyTheme();
 
   document.addEventListener('click', (e) => {
     const themeBtn = e.target.closest('[data-toggle-theme]');
     if (themeBtn) {
       state.theme = state.theme === 'light' ? 'dark' : 'light';
       localStorage.setItem(STORAGE_KEYS.theme, state.theme);
-      applyPreferences();
-      showToast(state.theme === 'dark' ? 'Obsidian black theme enabled' : 'Paper white theme enabled');
-      return;
-    }
-
-    const colorBtn = e.target.closest('[data-toggle-color]');
-    if (colorBtn) {
-      state.color = state.color === 'noir' ? 'color' : 'noir';
-      localStorage.setItem(STORAGE_KEYS.color, state.color);
-      applyPreferences();
-      showToast(state.color === 'color' ? 'Full color pigments revealed' : 'Noir B&W mode enabled (hover to reveal color)');
-      return;
-    }
-
-    const swatch = e.target.closest('[data-set-accent]');
-    if (swatch) {
-      state.accent = swatch.dataset.setAccent;
-      localStorage.setItem(STORAGE_KEYS.accent, state.accent);
-      applyPreferences();
-      const labels = {
-        mono: 'Monochrome accent',
-        vermilion: 'Vermilion pigment accent',
-        cobalt: 'Cobalt pigment accent',
-        ochre: 'Ochre pigment accent',
-      };
-      showToast(labels[state.accent] || 'Accent updated');
-      return;
+      applyTheme();
+      showToast(state.theme === 'dark' ? 'Dark theme enabled' : 'Light theme enabled');
     }
   });
 
@@ -160,7 +120,6 @@
     const lbSpecs = document.getElementById('lb-specs');
     const lbDesc = document.getElementById('lb-desc');
     const lbInquire = document.getElementById('lb-inquire');
-    const lbColorBtn = document.getElementById('lb-color-toggle');
     let currentIndex = 0;
 
     function openLightbox(index) {
@@ -177,10 +136,6 @@
 
       lbImg.src = src;
       lbImg.alt = title;
-      lbImg.classList.remove('color-peek');
-      if (lbColorBtn) {
-        lbColorBtn.textContent = state.color === 'noir' ? 'Reveal Color' : 'View in B&W';
-      }
 
       lbTitle.textContent = title;
       lbSpecs.innerHTML =
@@ -217,16 +172,6 @@
     lightbox.querySelector('[data-lb-close]')?.addEventListener('click', closeLightbox);
     lightbox.querySelector('[data-lb-prev]')?.addEventListener('click', () => openLightbox(currentIndex - 1));
     lightbox.querySelector('[data-lb-next]')?.addEventListener('click', () => openLightbox(currentIndex + 1));
-
-    lbColorBtn?.addEventListener('click', () => {
-      const peek = lbImg.classList.toggle('color-peek');
-      if (state.color === 'noir') {
-        lbColorBtn.textContent = peek ? 'Return to B&W' : 'Reveal Color';
-      } else {
-        lbImg.style.filter = peek ? 'grayscale(100%) contrast(1.06)' : '';
-        lbColorBtn.textContent = peek ? 'Restore Color' : 'View in B&W';
-      }
-    });
 
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
