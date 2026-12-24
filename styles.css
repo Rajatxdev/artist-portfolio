@@ -45,52 +45,13 @@
   --accent-contrast: #0c0c0b;
 }
 
-/* Curated Pigment Accents (works cleanly in both Light & Dark themes) */
-[data-accent="vermilion"] {
-  --accent: #c8321e;
-  --accent-contrast: #fdfcfb;
-}
-[data-accent="cobalt"] {
-  --accent: #1f489e;
-  --accent-contrast: #fdfcfb;
-}
-[data-accent="ochre"] {
-  --accent: #9e6f1e;
-  --accent-contrast: #fdfcfb;
-}
-[data-theme="dark"][data-accent="vermilion"] {
-  --accent: #e04732;
-}
-[data-theme="dark"][data-accent="cobalt"] {
-  --accent: #4c78d6;
-}
-[data-theme="dark"][data-accent="ochre"] {
-  --accent: #d4a03e;
-}
-
-/* Artwork B&W / Color Treatment */
+/* Artwork Display */
 .art-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: filter 0.65s var(--ease), transform 0.8s var(--ease);
-}
-
-[data-color="noir"] .art-img {
-  filter: grayscale(100%) contrast(1.07);
-}
-
-[data-color="noir"] .art-card:hover .art-img,
-[data-color="noir"] .drop-card:hover .art-img,
-[data-color="noir"] .hero-media:hover .art-img,
-[data-color="noir"] .spotlight-media:hover .art-img,
-[data-color="noir"] .lightbox-image-wrap .art-img.color-peek {
-  filter: grayscale(0%) contrast(1.02);
-}
-
-[data-color="color"] .art-img {
-  filter: grayscale(0%) contrast(1.02);
+  transition: transform 0.8s var(--ease);
 }
 
 /* Reset & Base */
@@ -284,77 +245,44 @@ button, input, select, textarea {
   width: 100%;
 }
 
-/* Header Controls: B&W Theme + Color Mode + Accent Swatches */
+/* Header Control: Dark / Light Theme Icon Button */
 .theme-controls {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.ctrl-btn {
+.theme-icon-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 11px;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease);
 }
 
-.ctrl-btn:hover {
-  border-color: var(--accent);
+.theme-icon-btn:hover {
+  border-color: var(--ink);
+  background-color: var(--bg-subtle);
+  transform: rotate(12deg);
 }
 
-.ctrl-btn.is-active {
-  background-color: var(--accent);
-  color: var(--accent-contrast);
-  border-color: var(--accent);
+.theme-icon {
+  display: none;
 }
 
-.swatch-group {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding-left: 6px;
-  border-left: 1px solid var(--line);
+[data-theme="light"] .icon-moon,
+:root:not([data-theme="dark"]) .icon-moon {
+  display: block;
 }
 
-.swatch {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 1.5px solid transparent;
-  cursor: pointer;
-  padding: 0;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.swatch:hover {
-  transform: scale(1.18);
-}
-
-.swatch.is-active {
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--ink);
-}
-
-.swatch[data-set-accent="mono"] {
-  background: linear-gradient(135deg, #111110 50%, #e5e4df 50%);
-}
-.swatch[data-set-accent="vermilion"] {
-  background-color: #c8321e;
-}
-.swatch[data-set-accent="cobalt"] {
-  background-color: #1f489e;
-}
-.swatch[data-set-accent="ochre"] {
-  background-color: #9e6f1e;
+[data-theme="dark"] .icon-sun {
+  display: block;
 }
 
 .menu-toggle {
