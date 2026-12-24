@@ -1688,34 +1688,35 @@ button, input, select, textarea {
 
 /* ==========================================================================
    Diagonal Page Transition Curtain (Smoked Warm Graphite)
-   Shade #242320 (light theme) / #2f2e29 (dark theme):
-   neither pure black nor flat grey — matches the warm gallery palette.
+   Light theme: #282724 -> #34322e -> #1e1d1a
+   Dark theme:  #35332e -> #434039 -> #292824
+   Neither pure black nor flat grey — crisp, warm, clearly visible on mobile.
    ========================================================================== */
 .page-transition-curtain {
   position: fixed;
-  inset: -15%;
-  z-index: 1200;
+  inset: 0;
+  z-index: 9999;
   pointer-events: none;
-  background: linear-gradient(135deg, #242320 0%, #2d2c28 55%, #1d1c19 100%);
-  transform: translate(-110%, 110%) rotate(-12deg) scale(1.35);
-  transition: transform 0.56s cubic-bezier(0.77, 0, 0.175, 1);
-  will-change: transform;
+  background: linear-gradient(135deg, #282724 0%, #34322e 52%, #1e1d1a 100%);
+  border-top: 2px solid rgba(246, 245, 242, 0.22);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+  /* Starts off-screen bottom-left as a clean diagonal wedge */
+  clip-path: polygon(-60% 100%, 0% 100%, -40% 160%, -100% 160%);
+  transition: clip-path 0.62s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: clip-path;
 }
 
 [data-theme="dark"] .page-transition-curtain {
-  background: linear-gradient(135deg, #2f2e29 0%, #3a3832 55%, #23221f 100%);
+  background: linear-gradient(135deg, #35332e 0%, #434039 52%, #292824 100%);
+  border-top: 2px solid rgba(243, 242, 237, 0.28);
 }
 
+/* Sweeps diagonally across to cover the entire viewport */
 .page-transition-curtain.is-entering {
-  transform: translate(0%, 0%) rotate(-12deg) scale(1.35);
+  clip-path: polygon(-30% -30%, 140% -30%, 140% 140%, -30% 140%);
 }
 
+/* Continues sweeping off-screen top-right to reveal the new page */
 .page-transition-curtain.is-leaving {
-  transform: translate(110%, -110%) rotate(-12deg) scale(1.35);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-transition-curtain {
-    display: none;
-  }
+  clip-path: polygon(100% -60%, 160% -60%, 200% 0%, 140% 0%);
 }
