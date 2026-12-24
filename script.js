@@ -499,7 +499,7 @@ const ARTIST_CONTACT = {
 })();
 
 /* --------------------------------------------------------------------------
-   Diagonal Page-to-Page Transition (Smoked Warm Graphite Curtain)
+   Diagonal Page-to-Page Transition (Smoked Warm Graphite Wipe)
    -------------------------------------------------------------------------- */
 (function () {
   'use strict';
@@ -509,18 +509,18 @@ const ARTIST_CONTACT = {
   curtain.setAttribute('aria-hidden', 'true');
   document.body.appendChild(curtain);
 
-  // If arriving from an internal page navigation, sweep the curtain out diagonally
+  // If arriving from an internal page navigation, start covered and sweep out diagonally
   if (sessionStorage.getItem('jv_page_transition') === '1') {
     sessionStorage.removeItem('jv_page_transition');
-    curtain.classList.add('is-entering');
     curtain.style.transition = 'none';
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        curtain.style.transition = '';
-        curtain.classList.remove('is-entering');
-        curtain.classList.add('is-leaving');
-      });
-    });
+    curtain.classList.add('is-entering');
+    // Force reflow so the browser paints the covered state before sweeping out
+    void curtain.offsetHeight;
+    setTimeout(() => {
+      curtain.style.transition = '';
+      curtain.classList.remove('is-entering');
+      curtain.classList.add('is-leaving');
+    }, 80);
   }
 
   document.addEventListener('click', (e) => {
@@ -531,22 +531,22 @@ const ARTIST_CONTACT = {
     const href = link.getAttribute('href') || '';
     // Skip external links, mailto/tel/wa, or pure hash anchors
     if (/^(https?:|mailto:|tel:|#|javascript:)/i.test(href)) return;
-    if (!href.includes('.html')) return;
 
-    // Skip if clicking the exact same page with no query change
     const targetUrl = new URL(href, window.location.href);
-    if (targetUrl.href === window.location.href) return;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Only animate same-origin page navigations
+    if (targetUrl.origin !== window.location.origin) return;
+    // Skip if clicking the exact same page (ignoring hash)
+    if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search) return;
 
     e.preventDefault();
     sessionStorage.setItem('jv_page_transition', '1');
     curtain.classList.remove('is-leaving');
+    void curtain.offsetHeight;
     curtain.classList.add('is-entering');
 
     setTimeout(() => {
       window.location.href = targetUrl.href;
-    }, 520);
+    }, 640);
   });
 
   // Reset curtain if user uses browser Back/Forward cache
