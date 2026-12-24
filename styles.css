@@ -1685,3 +1685,37 @@ button, input, select, textarea {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Diagonal Page Transition Curtain (Smoked Warm Graphite)
+   Shade #242320 (light theme) / #2f2e29 (dark theme):
+   neither pure black nor flat grey — matches the warm gallery palette.
+   ========================================================================== */
+.page-transition-curtain {
+  position: fixed;
+  inset: -15%;
+  z-index: 1200;
+  pointer-events: none;
+  background: linear-gradient(135deg, #242320 0%, #2d2c28 55%, #1d1c19 100%);
+  transform: translate(-110%, 110%) rotate(-12deg) scale(1.35);
+  transition: transform 0.56s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+[data-theme="dark"] .page-transition-curtain {
+  background: linear-gradient(135deg, #2f2e29 0%, #3a3832 55%, #23221f 100%);
+}
+
+.page-transition-curtain.is-entering {
+  transform: translate(0%, 0%) rotate(-12deg) scale(1.35);
+}
+
+.page-transition-curtain.is-leaving {
+  transform: translate(110%, -110%) rotate(-12deg) scale(1.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-curtain {
+    display: none;
+  }
+}
