@@ -1,8 +1,21 @@
 /* ==========================================================================
-   JULIAN VALE — Interactive Gallery Engine
-   Handles Dark/Light Theme Toggle, Filters, Lightbox Viewer,
-   Pre-filled Inquiries, and Scroll Reveal.
+   JULIAN VALE — Showcase & Direct Artist Connect Engine
+   EDIT THE `ARTIST_CONTACT` OBJECT BELOW WITH THE REAL ARTIST'S DETAILS.
+   Every WhatsApp, Email, Instagram, and Phone button across all 4 pages
+   updates automatically from this single place.
    ========================================================================== */
+
+const ARTIST_CONTACT = {
+  name: 'Julian Vale',
+  studioName: 'Atelier Vale',
+  email: 'studio@julianvale.art',       // Replace with the real artist's email
+  whatsappNumber: '919876543210',       // Replace with real number (country code + digits, no + or spaces)
+  phoneDisplay: '+91 98765 43210',      // Display format for phone/WhatsApp
+  instagramHandle: 'atelier.julianvale',// Replace with real Instagram username (without @)
+  location: 'Available worldwide · Studio by appointment',
+  // Optional: paste a Formspree endpoint (e.g. 'https://formspree.io/f/xxxxxx') for silent email delivery
+  formEndpoint: '',
+};
 
 (function () {
   'use strict';
@@ -15,7 +28,65 @@
   const root = document.documentElement;
 
   /* ------------------------------------------------------------------------
-     1. Dark / Light Theme Persistence
+     Helpers: Build Real Direct-Contact Links
+     ------------------------------------------------------------------------ */
+  function buildWhatsAppUrl(message) {
+    const num = ARTIST_CONTACT.whatsappNumber.replace(/\D/g, '');
+    const text = encodeURIComponent(
+      message || `Hi ${ARTIST_CONTACT.name}, I saw your portfolio website and would love to connect about your artwork.`
+    );
+    return `https://wa.me/${num}?text=${text}`;
+  }
+
+  function buildMailtoUrl(subject, body) {
+    const s = encodeURIComponent(subject || `Artwork Inquiry — ${ARTIST_CONTACT.studioName}`);
+    const b = encodeURIComponent(body || `Hi ${ARTIST_CONTACT.name},\n\nI saw your portfolio and would like to inquire about your work.\n`);
+    return `mailto:${ARTIST_CONTACT.email}?subject=${s}&body=${b}`;
+  }
+
+  function buildInstagramUrl() {
+    return `https://instagram.com/${ARTIST_CONTACT.instagramHandle.replace(/^@/, '')}`;
+  }
+
+  function buildPhoneUrl() {
+    const num = ARTIST_CONTACT.whatsappNumber.replace(/\D/g, '');
+    return `tel:+${num}`;
+  }
+
+  function hydrateArtistLinks() {
+    document.querySelectorAll('[data-artist-email-text]').forEach((el) => {
+      el.textContent = ARTIST_CONTACT.email;
+    });
+    document.querySelectorAll('[data-artist-phone-text]').forEach((el) => {
+      el.textContent = ARTIST_CONTACT.phoneDisplay;
+    });
+    document.querySelectorAll('[data-artist-ig-text]').forEach((el) => {
+      el.textContent = `@${ARTIST_CONTACT.instagramHandle.replace(/^@/, '')}`;
+    });
+    document.querySelectorAll('[data-artist-location-text]').forEach((el) => {
+      el.textContent = ARTIST_CONTACT.location;
+    });
+
+    document.querySelectorAll('[data-artist-channel="whatsapp"]').forEach((el) => {
+      el.href = buildWhatsAppUrl(el.dataset.waMessage);
+      el.target = '_blank';
+      el.rel = 'noopener noreferrer';
+    });
+    document.querySelectorAll('[data-artist-channel="email"]').forEach((el) => {
+      el.href = buildMailtoUrl(el.dataset.mailSubject, el.dataset.mailBody);
+    });
+    document.querySelectorAll('[data-artist-channel="instagram"]').forEach((el) => {
+      el.href = buildInstagramUrl();
+      el.target = '_blank';
+      el.rel = 'noopener noreferrer';
+    });
+    document.querySelectorAll('[data-artist-channel="phone"]').forEach((el) => {
+      el.href = buildPhoneUrl();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     1. Dark / Light Theme Persistence (Sun / Moon Icon Button)
      ------------------------------------------------------------------------ */
   const state = {
     theme: localStorage.getItem(STORAGE_KEYS.theme) || 'light',
@@ -46,10 +117,11 @@
     toast.textContent = message;
     toast.classList.add('show');
     clearTimeout(toast._timer);
-    toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 2800);
   }
 
   applyTheme();
+  hydrateArtistLinks();
 
   document.addEventListener('click', (e) => {
     const themeBtn = e.target.closest('[data-toggle-theme]');
@@ -109,7 +181,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Artwork Lightbox Viewer (Gallery & Home Triptych)
+     4. Artwork Lightbox Viewer (With Direct WhatsApp & Inquiry Actions)
      ------------------------------------------------------------------------ */
   const lightbox = document.getElementById('artwork-lightbox');
   const triggers = Array.from(document.querySelectorAll('[data-lightbox-trigger]'));
@@ -120,6 +192,7 @@
     const lbSpecs = document.getElementById('lb-specs');
     const lbDesc = document.getElementById('lb-desc');
     const lbInquire = document.getElementById('lb-inquire');
+    const lbWhatsApp = document.getElementById('lb-whatsapp');
     let currentIndex = 0;
 
     function openLightbox(index) {
@@ -144,8 +217,16 @@
         `Dimensions: ${dims}<br>` +
         `Status: ${status} — ${price}`;
       lbDesc.textContent = desc;
+
       if (lbInquire) {
         lbInquire.href = `contact.html?piece=${encodeURIComponent(title)}`;
+      }
+      if (lbWhatsApp) {
+        lbWhatsApp.href = buildWhatsAppUrl(
+          `Hi ${ARTIST_CONTACT.name}, I'm interested in "${title}" (${year}, ${dims}, ${price}). Could you share availability and framing/shipping details?`
+        );
+        lbWhatsApp.target = '_blank';
+        lbWhatsApp.rel = 'noopener noreferrer';
       }
 
       lightbox.classList.add('open');
@@ -186,7 +267,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Pre-fill Contact Form from URL Query (?piece=... or ?drop=...)
+     5. Pre-fill Contact Form & Direct Client-to-Artist Handoff
      ------------------------------------------------------------------------ */
   const pieceInput = document.getElementById('inquiry-piece');
   const inquiryType = document.getElementById('inquiry-type');
@@ -205,11 +286,13 @@
 
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('inquiry-name')?.value.trim();
       const email = document.getElementById('inquiry-email')?.value.trim();
+      const type = inquiryType?.value || 'Artwork Inquiry';
       const piece = pieceInput?.value.trim();
+      const message = document.getElementById('inquiry-message')?.value.trim();
       const statusBox = document.getElementById('contact-status');
 
       if (!name || !email) {
@@ -217,14 +300,49 @@
         return;
       }
 
+      const subject = piece ? `${type}: ${piece} (${name})` : `${type} from ${name}`;
+      const formattedBody =
+        `Hi ${ARTIST_CONTACT.name},\n\n` +
+        `Name: ${name}\n` +
+        `Email: ${email}\n` +
+        `Inquiry Type: ${type}\n` +
+        (piece ? `Artwork / Drop: ${piece}\n` : '') +
+        (message ? `\nMessage:\n${message}\n` : '');
+
+      // If a real Formspree endpoint is configured, send directly via POST
+      if (ARTIST_CONTACT.formEndpoint) {
+        try {
+          const res = await fetch(ARTIST_CONTACT.formEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ name, email, type, piece, message }),
+          });
+          if (res.ok && statusBox) {
+            statusBox.innerHTML =
+              `<strong>Message delivered to ${ARTIST_CONTACT.name}.</strong> Expect a reply at ${email} within 48 hours.`;
+            statusBox.classList.add('show');
+            contactForm.reset();
+            showToast('Inquiry delivered directly to the artist');
+            return;
+          }
+        } catch (_) {
+          // Fall through cleanly to direct WhatsApp / Email handoff links below
+        }
+      }
+
+      const waUrl = buildWhatsAppUrl(formattedBody);
+      const mailUrl = buildMailtoUrl(subject, formattedBody);
+
       if (statusBox) {
-        const subjectLine = piece ? ` regarding "${piece}"` : '';
-        statusBox.textContent =
-          `Thank you, ${name}. Your inquiry${subjectLine} has been recorded for the studio. Expect a reply at ${email} within 48 hours.`;
+        statusBox.innerHTML =
+          `<strong>Ready to send directly to ${ARTIST_CONTACT.name}.</strong> Choose how you'd like to connect:` +
+          `<div class="handoff-actions">` +
+          `<a class="btn btn-primary" href="${waUrl}" target="_blank" rel="noopener noreferrer">Send on WhatsApp →</a>` +
+          `<a class="btn" href="${mailUrl}">Send via Email →</a>` +
+          `</div>`;
         statusBox.classList.add('show');
       }
-      contactForm.reset();
-      showToast('Inquiry sent to Atelier Vale');
+      showToast('Inquiry prepared — send via WhatsApp or Email');
     });
   }
 
