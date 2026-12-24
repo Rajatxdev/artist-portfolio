@@ -7,11 +7,9 @@ A minimalist 4-page contemporary artist portfolio built with vanilla **HTML, CSS
   - `launches.html` — New & newly launched editions, originals, books/zines, exhibitions, and promotional launch ideas
   - `gallery.html` — Filterable archive with keyboard-enabled lightbox viewer
   - `contact.html` — Artist biography, exhibition timeline, VIP drop waitlist, and pre-fillable inquiry form
-- **B&W / Dark Theme & Color Controls**:
-  - Paper White (`Light`) & Obsidian Black (`Dark`) themes
-  - `Noir (B&W)` mode (artworks bloom into color on hover) & full `Color` mode
-  - Curated pigment accent swatches (`Monochrome`, `Vermilion`, `Cobalt`, `Ochre`)
-  - All preferences persisted in `localStorage`
+- **Dark / Light Theme Toggle**:
+  - Crisp sun/moon icon button in the header to switch between Light (Paper White) and Dark (Obsidian Black) themes
+  - Theme preference persisted in `localStorage`
 
 ## Deploy on Vercel
 
