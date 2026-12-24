@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-color="noir" data-accent="mono">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery &amp; Archive — Julian Vale</title>
+  <meta name="description" content="Browse Julian Vale's complete gallery archive across charcoal, oil, mixed media, and archival prints. Toggle between B&W noir and full color viewing." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Julian Vale Home">
+        <span class="brand-name">Julian Vale</span><span class="brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="launches.html" class="nav-link">Launches</a>
+        <a href="gallery.html" class="nav-link active">Gallery</a>
+        <a href="contact.html" class="nav-link">About &amp; Contact</a>
+      </nav>
+
+      <div class="theme-controls" aria-label="Theme and color controls">
+        <button type="button" class="ctrl-btn" data-toggle-theme id="btn-theme-toggle" title="Switch black and white theme">Dark</button>
+        <button type="button" class="ctrl-btn" data-toggle-color id="btn-color-toggle" title="Toggle monochrome B&W or full color artwork">Color</button>
+        <div class="swatch-group" aria-label="Accent color swatches">
+          <button type="button" class="swatch is-active" data-set-accent="mono" title="Monochrome accent" aria-label="Monochrome accent"></button>
+          <button type="button" class="swatch" data-set-accent="vermilion" title="Vermilion accent" aria-label="Vermilion accent"></button>
+          <button type="button" class="swatch" data-set-accent="cobalt" title="Cobalt accent" aria-label="Cobalt accent"></button>
+          <button type="button" class="swatch" data-set-accent="ochre" title="Ochre accent" aria-label="Ochre accent"></button>
+        </div>
+        <button type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">≡</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <span class="eyebrow">Selected Archive — 2024 to 2026</span>
+          <h1 class="page-h1" style="margin-top: 14px;">The Gallery</h1>
+        </div>
+        <p class="lead">
+          Click any artwork to inspect dimensions, availability, and full-scale detail. Hover in B&amp;W mode to bloom pigment — or switch globally with <strong>Color</strong> in the header.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filterable Gallery -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-tabs" data-filter-group="gallery" role="tablist" aria-label="Filter artworks by medium">
+            <button type="button" class="filter-btn is-active" data-filter="all">All Works</button>
+            <button type="button" class="filter-btn" data-filter="oil">Oil &amp; Acrylic</button>
+            <button type="button" class="filter-btn" data-filter="charcoal">Charcoal &amp; Ink</button>
+            <button type="button" class="filter-btn" data-filter="mixed">Mixed Media</button>
+            <button type="button" class="filter-btn" data-filter="prints">Prints</button>
+          </div>
+          <span class="count-label" data-filter-count="gallery">8 entries</span>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- 1 -->
+          <article
+            class="art-card"
+            tabindex="0"
+            data-filter-item="gallery"
+            data-category="oil"
+            data-lightbox-trigger
+            data-src="images/hero-artwork.jpg"
+            data-title="Gesture in Raw Linen IV"
+            data-year="2026"
+            data-medium="Oil, gesso &amp; charcoal on linen"
+            data-dimensions="180 × 120 cm"
+            data-status="Available"
+            data-price="$5,400"
+            data-description="Sweeping sumi-inspired ink gestures across textured alabaster gesso accented with subtle burnt vermilion and ochre."
+          >
+            <div class="art-frame landscape">
+              <img src="images/hero-artwork.jpg" alt="Gesture in Raw Linen IV" class="art-img" />
+              <span class="art-card-badge accent">Featured</span>
+            </div>
+            <div class="art-info">
+              <h2 class="art-title">Gesture in Raw Linen IV</h2>
+              <span class="art-year">2026</span>
+            </div>
+            <p class="art-medium">Oil &amp; charcoal on linen · 180 × 120 cm</p>
+          </article>
+
+          <!-- 2 -->
+          <article
+            class="art-card"
+            tabindex="0"
+            data-filter-item="gallery"
+            data-category="oil"
+            data-lightbox-trigger
+            data-src="images/art-vermilion-void.jpg"
+            data-title="Vermilion Void"
+            data-year="2026"
+            data-medium="Ribbed gesso &amp; vermilion oil on canvas"
+            data-dimensions="150 × 110 cm"
+            data-status="New Release"
+            data-price="$4,800"
+            data-description="Deep matte obsidian texture scored horizontally and broken by one pure vertical band of vermilion pigment."
+          >
+            <div class="art-frame landscape">
+              <img src="images/art-vermilion-void.jpg" alt="Vermilion Void" class="art-img" />
+              <span class="art-card-badge accent">New</span>
+            </div>
+            <div class="art-info">
+              <h2 class="art-title">Vermilion Void</h2>
+              <span class="art-year">2026</span>
+            </div>
+            <p class="art-medium">Ribbed gesso &amp; oil · 150 × 110 cm</p>
+          </article>
+
+          <!-- 3 -->
+          <article
+            class="art-card"
+            tabindex="0"
+            data-filter-item="gallery"
+            data-category="oil"
+            data-lightbox-trigger
+            data-src="images/art-monolith.jpg"
+            data-title="Monolith &amp; Horizon"
+            data-year="2026"
+            data-medium="Oil impasto on stretched canvas"
+            data-dimensions="90 × 120 cm"
+            data-status="Available"
+            data-price="$3,600"
+            data-description="Obsidian geometric planes suspended above thick ivory knife texture, anchored by a razor-thin cobalt line."
+          >
+            <div class="art-frame">
+              <img src="images/art-monolith.jpg" alt="Monolith and Horizon" class="art-img" />
+              <span class="art-card-badge">Original</span>
+            </div>
+            <div class="art-info">
+              <h2 class="art-title">Monolith &amp; Horizon</h2>
+              <span class="art-year">2026</span>
+            </div>
+            <p class="art-medium">Oil impasto · 90 × 120 cm</p>
+          </article>
+
+          <!-- 4 -->
+          <article
+            class="art-card"
+            tabindex="0"
+            data-filter-item="gallery"
+            data-category="charcoal"
+            data-lightbox-trigger
+            data-src="images/art-solitude.jpg"
+            data-title="Brutalist Light Study II"
+            data-year="2025"
+            data-medium="Charcoal &amp; graphite on cotton paper"
+            data-dimensions="76 × 56 cm"
+            data-status="Available"
+            data-price="$1,450"
+            data-description="Architectural study of late afternoon light pouring across stark brutalist concrete planes."
+          >
+            <div class="art-frame landscape">
+              <img src="images/art-solitude.jpg" alt="Brutalist Light Study II" class="art-img" />
+              <span class="art-card-badge">Charcoal</span>
+            </div>
+            <div class="art-info">
+              <h2 class="art-title">Brutalist Light Study II</h2>
+              <span class="art-year">2025</span>
+            </div>
+            <p class="art-medium">Charcoal &amp; graphite · 76 × 56 cm</p>
+          </article>
+
+          <!-- 5 -->
+          <article
+            class="art-card"
+            tabindex="0"
+            data-filter-item="gallery"
+            data-category="mixed"
+            data-lightbox-trigger
+            data-src="images/art-echoes.jpg"
+            data-title="Echoes of Paper &amp; Sumi"
+            data-year="2025"
+            data-medium="Torn archival paper, sumi ink &amp; ochre leaf"
+            data-dimensions="80 × 100 cm"
+            data-status="Available"
+            data-price="$2,200"
+            data-description="Layered hand-torn rag sheets washed in diluted sumi ink and brushed with delicate raw ochre dry strokes."
+          >
+            <div class="art-frame">
+              <img src="images/art-echoes.jpg" alt="Echoes of Paper and Sumi" class="art-img" />
+              <span class="art-card-badge">Mixed Media</span>
+            </div>
+            <div class="art-info">
+              <h2 class="art-title">Echoes of Paper &amp; Sumi</h2>
+              <span class="art-year">2025</span>
+            </div>
+            <p class="art-medium">Paper collage &amp; ink · 80 × 100 cm</p>
+          </article>
+
+          <!-- 6 -->
+          <article
+            class="art-card"
+            tabindex="0"
+            data-filter-item="gallery"
+            data-category="oil"
+            data-lightbox-trigger
+            data-src="images/art-nocturne.jpg"
+            data-title="After the Monsoon"
+            data-year="2025"
+            data-medium="Acrylic &amp; glaze on canvas"
+            data-dimensions="130 × 95 cm"
+            data-status="Exhibition Loan"
+            data-price="$4,100"
+            data-description="Heavy storm clouds breaking over dark slate waters with a solitary crimson glow burning along the horizon."
+          >
+            <div class="art-frame landscape">
+              <img src="images/art-nocturne.jpg" alt="After the Monsoon" class="art-img" />
+              <span class="art-card-badge">Exhibition</span>
+            </div>
+            <div class="art-info">
+              <h2 class="art-title">After the Monsoon</h2>
+              <span class="art-year">2025</span>
+            </div>
+            <p class="art-medium">Acrylic on canvas · 130 × 95 cm</p>
+          </article>
+
+          <!-- 7 -->
+          <article
+            class="art-card"
+            tabindex="0"
+            data-filter-item="gallery"
+            data-category="charcoal prints"
+            data-lightbox-trigger
+            data-src="images/art-study-hands.jpg"
+            data-title="Reach (Edition Print)"
+            data-year="2026"
+            data-medium="Ink wash, charcoal &amp; archival giclée"
+            data-dimensions="42 × 59 cm"
+            data-status="Limited 50"
+            data-price="$115"
+            data-description="Expressive figurative study exploring gesture, tension, and fragility on heavy textured cotton rag."
+          >
+            <div class="art-frame">
+              <img src="images/art-study-hands.jpg" alt="Reach ink study print" class="art-img" />
+              <span class="art-card-badge accent">Ed. 50</span>
+            </div>
+            <div class="art-info">
+              <h2 class="art-title">Reach (Edition Print)</h2>
+              <span class="art-year">2026</span>
+            </div>
+            <p class="art-medium">Ink &amp; archival print · 42 × 59 cm</p>
+          </article>
+
+          <!-- 8 -->
+          <article
+            class="art-card"
+            tabindex="0"
+            data-filter-item="gallery"
+            data-category="prints mixed"
+            data-lightbox-trigger
+            data-src="images/launch-zine.jpg"
+            data-title="Monograph No. 04 Print Set"
+            data-year="2026"
+            data-medium="Cloth-bound book + numbered cotton rag print"
+            data-dimensions="21 × 29.7 cm"
+            data-status="Just Dropped"
+            data-price="$240"
+            data-description="Collector box pairing Julian Vale's 112-page studio monograph with a signed archival giclée study."
+          >
+            <div class="art-frame landscape">
+              <img src="images/launch-zine.jpg" alt="Monograph No. 04 Print Set" class="art-img" />
+              <span class="art-card-badge accent">Ed. 25</span>
+            </div>
+            <div class="art-info">
+              <h2 class="art-title">Monograph No. 04 Print Set</h2>
+              <span class="art-year">2026</span>
+            </div>
+            <p class="art-medium">Book + signed print · A4</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Viewer -->
+  <div class="lightbox" id="artwork-lightbox" aria-hidden="true" role="dialog" aria-label="Artwork viewer">
+    <button type="button" class="lightbox-close" data-lb-close aria-label="Close viewer">×</button>
+    <div class="lightbox-inner">
+      <div class="lightbox-image-wrap">
+        <img id="lb-image" src="" alt="" class="art-img" />
+      </div>
+      <div class="lightbox-meta">
+        <span class="eyebrow" style="color:#b4b2aa;">Archive View</span>
+        <h2 class="lightbox-title" id="lb-title">Title</h2>
+        <div class="lightbox-specs" id="lb-specs"></div>
+        <p class="lightbox-desc" id="lb-desc"></p>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" data-lb-prev>← Prev</button>
+          <button type="button" class="lightbox-btn" data-lb-next>Next →</button>
+          <button type="button" class="lightbox-btn" id="lb-color-toggle">Reveal Color</button>
+          <a href="contact.html" class="lightbox-btn primary" id="lb-inquire">Inquire</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-name" style="font-size:1.15rem;">Julian Vale</span><span class="brand-dot" aria-hidden="true"></span>
+      </a>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="launches.html">Launches</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">About &amp; Contact</a>
+      </div>
+      <div class="footer-copy">© 2026 Atelier Vale. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
