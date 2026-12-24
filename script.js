@@ -497,3 +497,62 @@ const ARTIST_CONTACT = {
     allReveals.forEach((el) => el.classList.add('in-view'));
   }
 })();
+
+/* --------------------------------------------------------------------------
+   Diagonal Page-to-Page Transition (Smoked Warm Graphite Curtain)
+   -------------------------------------------------------------------------- */
+(function () {
+  'use strict';
+
+  const curtain = document.createElement('div');
+  curtain.className = 'page-transition-curtain';
+  curtain.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(curtain);
+
+  // If arriving from an internal page navigation, sweep the curtain out diagonally
+  if (sessionStorage.getItem('jv_page_transition') === '1') {
+    sessionStorage.removeItem('jv_page_transition');
+    curtain.classList.add('is-entering');
+    curtain.style.transition = 'none';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        curtain.style.transition = '';
+        curtain.classList.remove('is-entering');
+        curtain.classList.add('is-leaving');
+      });
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    if (link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+    const href = link.getAttribute('href') || '';
+    // Skip external links, mailto/tel/wa, or pure hash anchors
+    if (/^(https?:|mailto:|tel:|#|javascript:)/i.test(href)) return;
+    if (!href.includes('.html')) return;
+
+    // Skip if clicking the exact same page with no query change
+    const targetUrl = new URL(href, window.location.href);
+    if (targetUrl.href === window.location.href) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    e.preventDefault();
+    sessionStorage.setItem('jv_page_transition', '1');
+    curtain.classList.remove('is-leaving');
+    curtain.classList.add('is-entering');
+
+    setTimeout(() => {
+      window.location.href = targetUrl.href;
+    }, 520);
+  });
+
+  // Reset curtain if user uses browser Back/Forward cache
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      curtain.classList.remove('is-entering', 'is-leaving');
+    }
+  });
+})();
