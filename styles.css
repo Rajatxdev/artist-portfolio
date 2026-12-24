@@ -1270,3 +1270,190 @@ button, input, select, textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Empty Image Spaces (User adds real artwork & artist photos later)
+   ========================================================================== */
+.img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--bg-subtle);
+  border: 1px dashed var(--line-strong);
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 20px;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.img-placeholder svg {
+  opacity: 0.48;
+  transition: opacity 0.25s ease, transform 0.3s var(--ease);
+}
+
+.img-placeholder-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.art-card:hover .img-placeholder,
+.drop-card:hover .img-placeholder {
+  border-color: var(--ink);
+}
+
+.art-card:hover .img-placeholder svg,
+.drop-card:hover .img-placeholder svg {
+  opacity: 0.8;
+  transform: scale(1.06);
+}
+
+.lightbox-image-wrap .img-placeholder {
+  min-height: 360px;
+  background: #141412;
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #a6a49c;
+}
+
+/* ==========================================================================
+   Social Media App Icons (No raw phone numbers / emails / handles shown)
+   ========================================================================== */
+.social-icon-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.social-app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg-elevated);
+  color: var(--ink);
+  transition: transform 0.25s var(--ease), border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+}
+
+.social-app-btn svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.social-app-btn:hover {
+  transform: translateY(-3px);
+}
+
+.social-app-btn.whatsapp:hover {
+  background-color: #25D366;
+  border-color: #25D366;
+  color: #ffffff;
+}
+
+.social-app-btn.instagram:hover {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.social-app-btn.email:hover {
+  background-color: #EA4335;
+  border-color: #EA4335;
+  color: #ffffff;
+}
+
+.social-app-btn.phone:hover {
+  background-color: #1a73e8;
+  border-color: #1a73e8;
+  color: #ffffff;
+}
+
+.social-app-btn.commission:hover {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.social-app-btn.sm {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+}
+
+.social-app-btn.sm svg {
+  width: 20px;
+  height: 20px;
+}
+
+.social-connect-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background-color: var(--bg-elevated);
+  padding: 28px 20px;
+  transition: background-color 0.25s ease;
+}
+
+.social-connect-card:hover {
+  background-color: var(--bg-subtle);
+}
+
+.social-connect-name {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+/* Lightbox social icon button */
+.lightbox-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #f3f2ed;
+  background: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-icon-btn:hover {
+  background-color: #25D366;
+  border-color: #25D366;
+  color: #ffffff;
+}
+
+.lightbox-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Artist portrait empty space on Home About section */
+.about-home-grid {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .about-home-grid {
+    grid-template-columns: 1fr;
+  }
+}
