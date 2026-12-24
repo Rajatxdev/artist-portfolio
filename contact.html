@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-color="noir" data-accent="mono">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About &amp; Contact — Julian Vale</title>
+  <meta name="description" content="Biography, exhibition history, commissions, and collector inquiries for contemporary artist Julian Vale." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Julian Vale Home">
+        <span class="brand-name">Julian Vale</span><span class="brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="launches.html" class="nav-link">Launches</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="contact.html" class="nav-link active">About &amp; Contact</a>
+      </nav>
+
+      <div class="theme-controls" aria-label="Theme and color controls">
+        <button type="button" class="ctrl-btn" data-toggle-theme id="btn-theme-toggle" title="Switch black and white theme">Dark</button>
+        <button type="button" class="ctrl-btn" data-toggle-color id="btn-color-toggle" title="Toggle monochrome B&W or full color artwork">Color</button>
+        <div class="swatch-group" aria-label="Accent color swatches">
+          <button type="button" class="swatch is-active" data-set-accent="mono" title="Monochrome accent" aria-label="Monochrome accent"></button>
+          <button type="button" class="swatch" data-set-accent="vermilion" title="Vermilion accent" aria-label="Vermilion accent"></button>
+          <button type="button" class="swatch" data-set-accent="cobalt" title="Cobalt accent" aria-label="Cobalt accent"></button>
+          <button type="button" class="swatch" data-set-accent="ochre" title="Ochre accent" aria-label="Ochre accent"></button>
+        </div>
+        <button type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">≡</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <span class="eyebrow">The Artist &amp; Studio</span>
+          <h1 class="page-h1" style="margin-top: 14px;">About &amp; Inquiries</h1>
+        </div>
+        <p class="lead">
+          Available for private acquisitions, limited edition drop reservations, gallery collaborations, and bespoke commissioned canvases.
+        </p>
+      </div>
+    </section>
+
+    <!-- About Artist & Timeline -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <div class="portrait-frame">
+              <img src="images/artist-studio.jpg" alt="Julian Vale standing inside his sunlit loft studio beside charcoal canvases" class="art-img" />
+            </div>
+            <p class="portrait-caption">Portrait in Atelier Vale Loft Studio — Winter 2026</p>
+          </div>
+
+          <div>
+            <span class="eyebrow">Biography</span>
+            <h2 class="section-title" style="margin-top: 14px;">Working at the edge of monochrome restraint.</h2>
+            <p class="lead" style="margin-top: 20px;">
+              Julian Vale is a contemporary visual artist whose practice bridges raw architectural charcoal drawing and tactile impasto oil painting. Drawn to quiet concrete geometry, weathered paper, and the dramatic hush of storm light, he builds compositions primarily in black, bone white, and charcoal before introducing a single decisive pigment.
+            </p>
+            <p class="lead" style="margin-top: 14px;">
+              His works sit in private collections across London, Mumbai, Zurich, and New York. Each year the studio accepts only eight private commissions alongside seasonal numbered print releases.
+            </p>
+
+            <div class="timeline" aria-label="Selected exhibitions">
+              <div class="timeline-row">
+                <span class="timeline-year">2027</span>
+                <span class="timeline-event">Solo Showcase — <em>After the Monsoon</em> (Upcoming)</span>
+                <span class="timeline-city">Gallery District</span>
+              </div>
+              <div class="timeline-row">
+                <span class="timeline-year">2026</span>
+                <span class="timeline-event">Monograph Launch — <em>Nocturne Studies No. 04</em></span>
+                <span class="timeline-city">Online &amp; Studio</span>
+              </div>
+              <div class="timeline-row">
+                <span class="timeline-year">2025</span>
+                <span class="timeline-event">Group Exhibition — <em>New Monochrome Voices</em></span>
+                <span class="timeline-city">London</span>
+              </div>
+              <div class="timeline-row">
+                <span class="timeline-year">2024</span>
+                <span class="timeline-event">Artist Residency — <em>Paper &amp; Sumi Ink</em></span>
+                <span class="timeline-city">Kyoto</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Commission Form -->
+    <section class="section section-bordered reveal">
+      <div class="container">
+        <div class="contact-layout">
+          <div>
+            <span class="eyebrow">Direct Studio Desk</span>
+            <h2 class="section-title" style="margin-top: 14px;">Acquire, Commission or Collaborate</h2>
+            <p class="lead" style="margin-top: 16px;">
+              Every original piece ships insured with a signed certificate of authenticity. Studio replies typically arrive within 48 hours.
+            </p>
+
+            <div class="spec-row" style="grid-template-columns: 1fr; margin-top: 28px; gap: 18px;">
+              <div>
+                <div class="spec-label">Email</div>
+                <div class="spec-val">studio@julianvale.art</div>
+              </div>
+              <div>
+                <div class="spec-label">Instagram / Social</div>
+                <div class="spec-val">@atelier.julianvale</div>
+              </div>
+              <div>
+                <div class="spec-label">Commission Availability</div>
+                <div class="spec-val">2 slots open for Q1 2027</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 32px;">
+              <div class="spec-label">VIP Early-Access Drop List</div>
+              <form class="newsletter-form" id="contact-waitlist-form">
+                <input type="email" placeholder="your@email.com" aria-label="Email address for early drop access" required />
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+              </form>
+            </div>
+          </div>
+
+          <div>
+            <form id="contact-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="inquiry-name">Full Name</label>
+                  <input type="text" id="inquiry-name" name="name" placeholder="Your name" required />
+                </div>
+                <div class="field">
+                  <label for="inquiry-email">Email Address</label>
+                  <input type="email" id="inquiry-email" name="email" placeholder="you@example.com" required />
+                </div>
+                <div class="field">
+                  <label for="inquiry-type">Inquiry Type</label>
+                  <select id="inquiry-type" name="type">
+                    <option value="Acquire an Artwork">Acquire an Artwork</option>
+                    <option value="Reserve New Launch / Drop">Reserve New Launch / Drop</option>
+                    <option value="Custom Commission">Custom Commission</option>
+                    <option value="Exhibition / Press">Exhibition / Press</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="inquiry-piece">Artwork or Drop (Optional)</label>
+                  <input type="text" id="inquiry-piece" name="piece" placeholder="e.g. Vermilion Void" />
+                </div>
+                <div class="field full">
+                  <label for="inquiry-message">Message</label>
+                  <textarea id="inquiry-message" name="message" placeholder="Tell us about your space, preferred size, or questions about shipping and framing..."></textarea>
+                </div>
+                <div class="field full">
+                  <button type="submit" class="btn btn-primary" id="contact-submit-btn" style="width: fit-content;">Send Inquiry</button>
+                </div>
+              </div>
+              <div class="form-status" id="contact-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-name" style="font-size:1.15rem;">Julian Vale</span><span class="brand-dot" aria-hidden="true"></span>
+      </a>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="launches.html">Launches</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">About &amp; Contact</a>
+      </div>
+      <div class="footer-copy">© 2026 Atelier Vale. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
