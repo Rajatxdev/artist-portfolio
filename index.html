@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-color="noir" data-accent="mono">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Julian Vale — Contemporary Visual Artist</title>
-  <meta name="description" content="Official portfolio, newly launched editions, and archive of contemporary visual artist Julian Vale. Switch between monochrome noir and full color viewing modes." />
+  <meta name="description" content="Official portfolio, newly launched editions, and archive of contemporary visual artist Julian Vale." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -23,15 +23,23 @@
         <a href="contact.html" class="nav-link">About &amp; Contact</a>
       </nav>
 
-      <div class="theme-controls" aria-label="Theme and color controls">
-        <button type="button" class="ctrl-btn" data-toggle-theme id="btn-theme-toggle" title="Switch black and white theme">Dark</button>
-        <button type="button" class="ctrl-btn" data-toggle-color id="btn-color-toggle" title="Toggle monochrome B&W or full color artwork">Color</button>
-        <div class="swatch-group" aria-label="Accent color swatches">
-          <button type="button" class="swatch is-active" data-set-accent="mono" title="Monochrome accent" aria-label="Monochrome accent"></button>
-          <button type="button" class="swatch" data-set-accent="vermilion" title="Vermilion accent" aria-label="Vermilion accent"></button>
-          <button type="button" class="swatch" data-set-accent="cobalt" title="Cobalt accent" aria-label="Cobalt accent"></button>
-          <button type="button" class="swatch" data-set-accent="ochre" title="Ochre accent" aria-label="Ochre accent"></button>
-        </div>
+      <div class="theme-controls" aria-label="Theme control">
+        <button type="button" class="theme-icon-btn" data-toggle-theme id="btn-theme-toggle" title="Switch to dark theme" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
         <button type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">≡</button>
       </div>
     </div>
@@ -66,7 +74,6 @@
         </div>
         <div class="hero-caption">
           <span>FIG. 01 — <em>Gesture in Raw Linen IV</em> (2026), Oil &amp; Charcoal on Linen, 180 × 120 cm</span>
-          <span class="color-hint">Tip: Hover any artwork in B&amp;W mode to reveal its pigment — or click <strong>Color</strong> above.</span>
         </div>
       </div>
     </section>
@@ -233,7 +240,6 @@
         <div class="lightbox-controls">
           <button type="button" class="lightbox-btn" data-lb-prev>← Prev</button>
           <button type="button" class="lightbox-btn" data-lb-next>Next →</button>
-          <button type="button" class="lightbox-btn" id="lb-color-toggle">Reveal Color</button>
           <a href="contact.html" class="lightbox-btn primary" id="lb-inquire">Inquire</a>
         </div>
       </div>
