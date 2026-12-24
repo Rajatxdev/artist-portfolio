@@ -1720,3 +1720,70 @@ button, input, select, textarea {
 .page-transition-curtain.is-leaving {
   clip-path: polygon(100% -60%, 160% -60%, 200% 0%, 140% 0%);
 }
+
+/* Subtle bottom scroll cue (shows next page on scroll, no button needed) */
+.scroll-next-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 16px 40px;
+  text-align: center;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--line);
+  user-select: none;
+}
+
+.scroll-next-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.scroll-next-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.scroll-next-bar {
+  width: 120px;
+  height: 3px;
+  background-color: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.scroll-next-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #282724, #434039);
+  transition: width 0.12s linear;
+}
+
+[data-theme="dark"] .scroll-next-fill {
+  background: linear-gradient(90deg, #82807a, #f3f2ed);
+}
+
+.scroll-next-arrow {
+  width: 18px;
+  height: 18px;
+  color: var(--ink-muted);
+  animation: scrollCueBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollCueBounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
