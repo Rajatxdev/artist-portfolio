@@ -1,33 +1,16 @@
-# Julian Vale — Artist Showcase & Direct Connect Website
+# Julian Vale — Artist Showcase Website
 
-A minimalist 4-page artist showcase website built with vanilla **HTML, CSS, and JavaScript** that displays artworks and connects buyers/clients directly to the real artist.
+A clean, 4-page artist showcase website built with vanilla **HTML, CSS, and JavaScript** featuring:
 
-- **4 Pages**:
-  - `index.html` — Showcase hero, newly launched spotlight, selected works triptych, and **Connect Directly With the Artist** section
-  - `launches.html` — New & newly launched editions, originals, books/zines, exhibitions, promotional ideas, and direct WhatsApp reservation bar
-  - `gallery.html` — Filterable archive with keyboard-enabled lightbox viewer (**WhatsApp Artist** + **Inquire** buttons per piece)
-  - `contact.html` — Artist biography, exhibition timeline, direct contact cards (WhatsApp, Email, Instagram, Call), VIP drop waitlist, and inquiry form with one-click WhatsApp/Email handoff
-- **Dark / Light Theme Toggle**:
-  - Sun/moon icon button in the header (persisted in `localStorage`)
+- **Empty image spaces** ready for the real artist's photos and artworks (all demo images removed)
+- **About the Artist** featured on both `index.html` and `contact.html`
+- **Actual social media app icons** (WhatsApp, Instagram, Email, Call) — no raw phone numbers, emails, or handles displayed on screen
+- **Dark / Light theme toggle** with sun/moon icon in the header (saved in `localStorage`)
 
-## Connect the Real Artist (1-Step Setup)
+## Setup
 
-Open `script.js` and edit the `ARTIST_CONTACT` block at the very top:
-
-```js
-const ARTIST_CONTACT = {
-  name: 'Julian Vale',
-  studioName: 'Atelier Vale',
-  email: 'studio@julianvale.art',
-  whatsappNumber: '919876543210',
-  phoneDisplay: '+91 98765 43210',
-  instagramHandle: 'atelier.julianvale',
-  location: 'Available worldwide · Studio by appointment',
-  formEndpoint: '', // Optional: paste a Formspree endpoint for silent form email delivery
-};
-```
-
-Every WhatsApp, Email, Instagram, and Call button across all 4 pages updates automatically from this single object.
+1. **Add your images:** Place your photos inside `images/` and replace the `.img-placeholder` blocks in the HTML files with `<img src="images/your-file.jpg" alt="..." class="art-img" />` (and fill in `data-src="images/your-file.jpg"` on gallery cards).
+2. **Connect the real artist:** Open `script.js` and edit `ARTIST_CONTACT` at the top with the real email, WhatsApp number, and Instagram username. All social app icon buttons update automatically.
 
 ## Deploy on Vercel
 
