@@ -1,8 +1,6 @@
 /* ==========================================================================
-   JULIAN VALE — Showcase & Direct Artist Connect Engine
-   EDIT THE `ARTIST_CONTACT` OBJECT BELOW WITH THE REAL ARTIST'S DETAILS.
-   Every WhatsApp, Email, Instagram, and Phone button across all 4 pages
-   updates automatically from this single place.
+   JULIAN VALE — Mobile-Dedicated Showcase & Direct Artist Connect Engine
+   EDIT `ARTIST_CONTACT` BELOW WITH THE REAL ARTIST'S DETAILS.
    ========================================================================== */
 
 const ARTIST_CONTACT = {
@@ -10,11 +8,10 @@ const ARTIST_CONTACT = {
   studioName: 'Atelier Vale',
   email: 'studio@julianvale.art',       // Replace with the real artist's email
   whatsappNumber: '919876543210',       // Replace with real number (country code + digits, no + or spaces)
-  phoneDisplay: '+91 98765 43210',      // Display format for phone/WhatsApp
+  phoneDisplay: '+91 98765 43210',      // Used only for tel: link
   instagramHandle: 'atelier.julianvale',// Replace with real Instagram username (without @)
   location: 'Available worldwide · Studio by appointment',
-  // Optional: paste a Formspree endpoint (e.g. 'https://formspree.io/f/xxxxxx') for silent email delivery
-  formEndpoint: '',
+  formEndpoint: '', // Optional: paste a Formspree endpoint for silent email delivery
 };
 
 (function () {
@@ -54,19 +51,6 @@ const ARTIST_CONTACT = {
   }
 
   function hydrateArtistLinks() {
-    document.querySelectorAll('[data-artist-email-text]').forEach((el) => {
-      el.textContent = ARTIST_CONTACT.email;
-    });
-    document.querySelectorAll('[data-artist-phone-text]').forEach((el) => {
-      el.textContent = ARTIST_CONTACT.phoneDisplay;
-    });
-    document.querySelectorAll('[data-artist-ig-text]').forEach((el) => {
-      el.textContent = `@${ARTIST_CONTACT.instagramHandle.replace(/^@/, '')}`;
-    });
-    document.querySelectorAll('[data-artist-location-text]').forEach((el) => {
-      el.textContent = ARTIST_CONTACT.location;
-    });
-
     document.querySelectorAll('[data-artist-channel="whatsapp"]').forEach((el) => {
       el.href = buildWhatsAppUrl(el.dataset.waMessage);
       el.target = '_blank';
@@ -117,7 +101,7 @@ const ARTIST_CONTACT = {
     toast.textContent = message;
     toast.classList.add('show');
     clearTimeout(toast._timer);
-    toast._timer = setTimeout(() => toast.classList.remove('show'), 2800);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
   }
 
   applyTheme();
@@ -134,20 +118,116 @@ const ARTIST_CONTACT = {
   });
 
   /* ------------------------------------------------------------------------
-     2. Mobile Navigation Toggle
+     2. Mobile Navigation Drawer Toggle
      ------------------------------------------------------------------------ */
   const menuBtn = document.querySelector('.menu-toggle');
   const mainNav = document.querySelector('.main-nav');
   if (menuBtn && mainNav) {
-    menuBtn.addEventListener('click', () => {
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       const isOpen = mainNav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(isOpen));
       menuBtn.textContent = isOpen ? '×' : '≡';
     });
+
+    document.addEventListener('click', (e) => {
+      if (mainNav.classList.contains('open') && !mainNav.contains(e.target) && e.target !== menuBtn) {
+        mainNav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = '≡';
+      }
+    });
   }
 
   /* ------------------------------------------------------------------------
-     3. Active Page Filter Tabs (Gallery & Launches)
+     3. Ink Brush Scroll Progress Effect
+     ------------------------------------------------------------------------ */
+  const inkTrack = document.createElement('div');
+  inkTrack.className = 'ink-scroll-track';
+  inkTrack.setAttribute('aria-hidden', 'true');
+  const inkBrush = document.createElement('div');
+  inkBrush.className = 'ink-scroll-brush';
+  inkTrack.appendChild(inkBrush);
+  document.body.appendChild(inkTrack);
+
+  let scrollTicking = false;
+  function updateInkBrush() {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+    inkBrush.style.width = `${progress}%`;
+    scrollTicking = false;
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(updateInkBrush);
+        scrollTicking = true;
+      }
+    },
+    { passive: true }
+  );
+  updateInkBrush();
+
+  /* ------------------------------------------------------------------------
+     4. Click / Tap Ink Burst Effect
+     ------------------------------------------------------------------------ */
+  const burstLayer = document.createElement('div');
+  burstLayer.className = 'ink-burst-layer';
+  burstLayer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(burstLayer);
+
+  const BURST_SELECTOR =
+    '.btn, .btn-link, .theme-icon-btn, .menu-toggle, .filter-btn, .social-app-btn, .social-connect-card, .art-card, .lightbox-btn, .lightbox-icon-btn';
+
+  function spawnInkBurst(x, y) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ring = document.createElement('span');
+    ring.className = 'ink-ring';
+    ring.style.left = `${x}px`;
+    ring.style.top = `${y}px`;
+    burstLayer.appendChild(ring);
+    ring.addEventListener('animationend', () => ring.remove());
+
+    const count = 10;
+    for (let i = 0; i < count; i++) {
+      const drop = document.createElement('span');
+      drop.className = 'ink-drop';
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+      const dist = 22 + Math.random() * 28;
+      const size = 3 + Math.random() * 4.5;
+      const dur = 420 + Math.random() * 200;
+
+      drop.style.width = `${size}px`;
+      drop.style.height = `${size}px`;
+      drop.style.left = `${x}px`;
+      drop.style.top = `${y}px`;
+      drop.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+      drop.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+      drop.style.setProperty('--dur', `${dur}ms`);
+
+      burstLayer.appendChild(drop);
+      drop.addEventListener('animationend', () => drop.remove());
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target.closest(BURST_SELECTOR);
+    if (!target) return;
+    let x = e.clientX;
+    let y = e.clientY;
+    if (!x && !y) {
+      const rect = target.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    }
+    spawnInkBurst(x, y);
+  });
+
+  /* ------------------------------------------------------------------------
+     5. Active Page Filter Tabs (Gallery & Launches)
      ------------------------------------------------------------------------ */
   document.querySelectorAll('[data-filter-group]').forEach((group) => {
     const groupName = group.dataset.filterGroup;
@@ -181,7 +261,7 @@ const ARTIST_CONTACT = {
   });
 
   /* ------------------------------------------------------------------------
-     4. Artwork Lightbox Viewer (With Direct WhatsApp & Inquiry Actions)
+     6. Artwork Lightbox Viewer (With Mobile Swipe + Direct WhatsApp)
      ------------------------------------------------------------------------ */
   const lightbox = document.getElementById('artwork-lightbox');
   const triggers = Array.from(document.querySelectorAll('[data-lightbox-trigger]'));
@@ -268,16 +348,29 @@ const ARTIST_CONTACT = {
       if (e.target === lightbox) closeLightbox();
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowRight') openLightbox(currentIndex + 1);
-      if (e.key === 'ArrowLeft') openLightbox(currentIndex - 1);
-    });
+    // Touch swipe left/right inside lightbox for mobile users
+    let touchStartX = 0;
+    lightbox.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true }
+    );
+    lightbox.addEventListener(
+      'touchend',
+      (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 48) {
+          openLightbox(diff < 0 ? currentIndex + 1 : currentIndex - 1);
+        }
+      },
+      { passive: true }
+    );
   }
 
   /* ------------------------------------------------------------------------
-     5. Pre-fill Contact Form & Direct Client-to-Artist Handoff
+     7. Pre-fill Contact Form & Direct Client-to-Artist Handoff
      ------------------------------------------------------------------------ */
   const pieceInput = document.getElementById('inquiry-piece');
   const inquiryType = document.getElementById('inquiry-type');
@@ -319,7 +412,6 @@ const ARTIST_CONTACT = {
         (piece ? `Artwork / Drop: ${piece}\n` : '') +
         (message ? `\nMessage:\n${message}\n` : '');
 
-      // If a real Formspree endpoint is configured, send directly via POST
       if (ARTIST_CONTACT.formEndpoint) {
         try {
           const res = await fetch(ARTIST_CONTACT.formEndpoint, {
@@ -357,7 +449,7 @@ const ARTIST_CONTACT = {
   }
 
   /* ------------------------------------------------------------------------
-     6. VIP Early-Access Drop List Signup
+     8. VIP Early-Access Drop List Signup
      ------------------------------------------------------------------------ */
   document.querySelectorAll('.newsletter-form').forEach((form) => {
     form.addEventListener('submit', (e) => {
@@ -377,10 +469,18 @@ const ARTIST_CONTACT = {
   });
 
   /* ------------------------------------------------------------------------
-     7. Subtle Scroll Reveal
+     9. Scroll Reveal + Text Mask Reveal on Scroll
      ------------------------------------------------------------------------ */
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && reveals.length > 0) {
+  const textTargets = document.querySelectorAll(
+    'main .eyebrow, main h1, main h2, main .lead, main .drop-desc, main .idea-copy, main .art-title'
+  );
+  textTargets.forEach((el, idx) => {
+    el.classList.add('reveal-text');
+    el.style.transitionDelay = `${(idx % 4) * 55}ms`;
+  });
+
+  const allReveals = document.querySelectorAll('.reveal, .reveal-text');
+  if ('IntersectionObserver' in window && allReveals.length > 0) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -390,10 +490,10 @@ const ARTIST_CONTACT = {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
-    reveals.forEach((el) => observer.observe(el));
+    allReveals.forEach((el) => observer.observe(el));
   } else {
-    reveals.forEach((el) => el.classList.add('in-view'));
+    allReveals.forEach((el) => el.classList.add('in-view'));
   }
 })();
