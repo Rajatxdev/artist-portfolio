@@ -188,6 +188,7 @@ const ARTIST_CONTACT = {
 
   if (lightbox && triggers.length > 0) {
     const lbImg = document.getElementById('lb-image');
+    const lbPlaceholder = document.getElementById('lb-placeholder');
     const lbTitle = document.getElementById('lb-title');
     const lbSpecs = document.getElementById('lb-specs');
     const lbDesc = document.getElementById('lb-desc');
@@ -205,10 +206,19 @@ const ARTIST_CONTACT = {
       const status = el.dataset.status || 'Available';
       const price = el.dataset.price || 'Upon request';
       const desc = el.dataset.description || '';
-      const src = el.dataset.src || '';
+      const src = (el.dataset.src || '').trim();
 
-      lbImg.src = src;
-      lbImg.alt = title;
+      if (src) {
+        lbImg.src = src;
+        lbImg.alt = title;
+        lbImg.style.display = 'block';
+        if (lbPlaceholder) lbPlaceholder.style.display = 'none';
+      } else {
+        lbImg.removeAttribute('src');
+        lbImg.alt = '';
+        lbImg.style.display = 'none';
+        if (lbPlaceholder) lbPlaceholder.style.display = 'flex';
+      }
 
       lbTitle.textContent = title;
       lbSpecs.innerHTML =
