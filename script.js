@@ -499,22 +499,39 @@ const ARTIST_CONTACT = {
 })();
 
 /* --------------------------------------------------------------------------
-   Diagonal Page-to-Page Transition (Smoked Warm Graphite Wipe)
+   Scroll-Triggered Diagonal Page-to-Page Transition
+   Triggers ONLY when the user scrolls down past the bottom of a page
+   (no button or menu clicks required). Moves seamlessly:
+   Home -> Launches -> Gallery -> About & Contact
    -------------------------------------------------------------------------- */
 (function () {
   'use strict';
+
+  const PAGE_SEQUENCE = [
+    { slug: 'index', file: 'index.html', label: 'Home' },
+    { slug: 'launches', file: 'launches.html', label: 'New Launches' },
+    { slug: 'gallery', file: 'gallery.html', label: 'Gallery' },
+    { slug: 'contact', file: 'contact.html', label: 'About & Contact' },
+  ];
+
+  function getCurrentPageIndex() {
+    const raw = window.location.pathname.split('/').pop() || 'index.html';
+    const clean = raw.replace(/\.html$/i, '').toLowerCase();
+    if (!clean || clean === 'index') return 0;
+    return PAGE_SEQUENCE.findIndex((p) => p.slug === clean);
+  }
 
   const curtain = document.createElement('div');
   curtain.className = 'page-transition-curtain';
   curtain.setAttribute('aria-hidden', 'true');
   document.body.appendChild(curtain);
 
-  // If arriving from an internal page navigation, start covered and sweep out diagonally
-  if (sessionStorage.getItem('jv_page_transition') === '1') {
-    sessionStorage.removeItem('jv_page_transition');
+  // If arriving from a scroll transition, start covered and sweep diagonally out
+  if (sessionStorage.getItem('jv_scroll_transition') === '1') {
+    sessionStorage.removeItem('jv_scroll_transition');
+    window.scrollTo(0, 0);
     curtain.style.transition = 'none';
     curtain.classList.add('is-entering');
-    // Force reflow so the browser paints the covered state before sweeping out
     void curtain.offsetHeight;
     setTimeout(() => {
       curtain.style.transition = '';
@@ -523,36 +540,138 @@ const ARTIST_CONTACT = {
     }, 80);
   }
 
-  document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href]');
-    if (!link) return;
-    if (link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-
-    const href = link.getAttribute('href') || '';
-    // Skip external links, mailto/tel/wa, or pure hash anchors
-    if (/^(https?:|mailto:|tel:|#|javascript:)/i.test(href)) return;
-
-    const targetUrl = new URL(href, window.location.href);
-    // Only animate same-origin page navigations
-    if (targetUrl.origin !== window.location.origin) return;
-    // Skip if clicking the exact same page (ignoring hash)
-    if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search) return;
-
-    e.preventDefault();
-    sessionStorage.setItem('jv_page_transition', '1');
-    curtain.classList.remove('is-leaving');
-    void curtain.offsetHeight;
-    curtain.classList.add('is-entering');
-
-    setTimeout(() => {
-      window.location.href = targetUrl.href;
-    }, 640);
-  });
-
-  // Reset curtain if user uses browser Back/Forward cache
+  // Reset curtain cleanly on browser Back/Forward cache restore
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) {
       curtain.classList.remove('is-entering', 'is-leaving');
     }
   });
+
+  const currentIdx = getCurrentPageIndex();
+  const nextPage = currentIdx >= 0 && currentIdx < PAGE_SEQUENCE.length - 1
+    ? PAGE_SEQUENCE[currentIdx + 1]
+    : null;
+
+  // Last page (contact.html) does not advance further
+  if (!nextPage) return;
+
+  // Render a subtle bottom scroll cue (informational only — no button needed)
+  const footer = document.querySelector('.site-footer');
+  const cue = document.createElement('div');
+  cue.className = 'scroll-next-cue';
+  cue.setAttribute('aria-hidden', 'true');
+  cue.innerHTML =
+    `<span class="scroll-next-label">Keep scrolling for next page</span>` +
+    `<span class="scroll-next-title">${nextPage.label}</span>` +
+    `<div class="scroll-next-bar"><div class="scroll-next-fill" id="scroll-next-fill"></div></div>` +
+    `<svg class="scroll-next-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">` +
+    `<polyline points="6 9 12 15 18 9"></polyline>` +
+    `</svg>`;
+  if (footer && footer.parentNode) {
+    footer.parentNode.insertBefore(cue, footer);
+  }
+
+  const fillEl = cue.querySelector('#scroll-next-fill');
+  let isTransitioning = false;
+  let overscrollProgress = 0;
+  let decayTimer = null;
+  let hasLeftTop = false;
+  const TRIGGER_THRESHOLD = 100;
+
+  function isAtBottom() {
+    const docHeight = document.documentElement.scrollHeight;
+    const maxScroll = Math.max(0, docHeight - window.innerHeight);
+    return maxScroll > 20 && window.scrollY >= maxScroll - 8;
+  }
+
+  function setProgress(value) {
+    overscrollProgress = Math.max(0, Math.min(TRIGGER_THRESHOLD, value));
+    if (fillEl) {
+      fillEl.style.width = `${(overscrollProgress / TRIGGER_THRESHOLD) * 100}%`;
+    }
+    if (overscrollProgress >= TRIGGER_THRESHOLD && !isTransitioning) {
+      triggerNextPage();
+    }
+  }
+
+  function triggerNextPage() {
+    isTransitioning = true;
+    clearTimeout(decayTimer);
+    sessionStorage.setItem('jv_scroll_transition', '1');
+    curtain.classList.remove('is-leaving');
+    void curtain.offsetHeight;
+    curtain.classList.add('is-entering');
+
+    setTimeout(() => {
+      window.location.href = nextPage.file;
+    }, 640);
+  }
+
+  function scheduleDecay() {
+    clearTimeout(decayTimer);
+    decayTimer = setTimeout(() => {
+      if (!isTransitioning) setProgress(0);
+    }, 520);
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (window.scrollY > 40) hasLeftTop = true;
+      if (!isAtBottom() && !isTransitioning && overscrollProgress > 0) {
+        setProgress(0);
+      }
+    },
+    { passive: true }
+  );
+
+  // Desktop trackpad / mouse wheel downward scroll at bottom
+  window.addEventListener(
+    'wheel',
+    (e) => {
+      if (isTransitioning || !hasLeftTop) return;
+      if (isAtBottom() && e.deltaY > 0) {
+        setProgress(overscrollProgress + Math.min(40, e.deltaY * 0.45));
+        scheduleDecay();
+      }
+    },
+    { passive: true }
+  );
+
+  // Mobile touch swipe-up at bottom
+  let touchStartY = 0;
+  let touchActiveAtBottom = false;
+
+  window.addEventListener(
+    'touchstart',
+    (e) => {
+      if (isTransitioning) return;
+      touchStartY = e.touches[0].clientY;
+      touchActiveAtBottom = hasLeftTop && isAtBottom();
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    'touchmove',
+    (e) => {
+      if (isTransitioning || !touchActiveAtBottom) return;
+      const pullDistance = touchStartY - e.touches[0].clientY;
+      if (pullDistance > 0) {
+        setProgress((pullDistance / 110) * TRIGGER_THRESHOLD);
+      }
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    'touchend',
+    () => {
+      touchActiveAtBottom = false;
+      if (!isTransitioning && overscrollProgress < TRIGGER_THRESHOLD) {
+        scheduleDecay();
+      }
+    },
+    { passive: true }
+  );
 })();
