@@ -675,3 +675,102 @@ const ARTIST_CONTACT = {
     { passive: true }
   );
 })();
+
+/* --------------------------------------------------------------------------
+   Scroll-Driven Skew-to-Straight Section Boundary Engine
+   Alternates contrasting warm alabaster / deep obsidian surfaces between
+   consecutive sections (and the peeking footer). Only the boundary animates;
+   all section content stays upright with zero gaps, overlaps, or shifts.
+   -------------------------------------------------------------------------- */
+(function () {
+  'use strict';
+
+  const mainEl = document.querySelector('main');
+  if (!mainEl) return;
+
+  const sections = Array.from(mainEl.querySelectorAll(':scope > section'));
+  const footer = document.querySelector('footer.site-footer');
+  const blocks = footer ? [...sections, footer] : [...sections];
+  if (blocks.length < 2) return;
+
+  // Assign alternating contrasting surfaces (starts with surface-a to match header)
+  blocks.forEach((block, index) => {
+    block.classList.remove('surface-a', 'surface-b');
+    block.classList.add(index % 2 === 0 ? 'surface-a' : 'surface-b');
+  });
+
+  // Match the optional bottom scroll-next cue to the footer's surface
+  const scrollCue = document.querySelector('.scroll-next-cue');
+  if (scrollCue && footer) {
+    const footerSurface = footer.classList.contains('surface-b') ? 'surface-b' : 'surface-a';
+    scrollCue.classList.add(footerSurface);
+  }
+
+  // Insert zero-gap skew-to-straight dividers between every consecutive pair
+  const dividers = [];
+  for (let i = 0; i < blocks.length - 1; i++) {
+    const prev = blocks[i];
+    const next = blocks[i + 1];
+    const isAToB = prev.classList.contains('surface-a');
+
+    const divider = document.createElement('div');
+    divider.className = 'skew-divider ' + (isAToB ? 'skew-divider--a-to-b' : 'skew-divider--b-to-a');
+    if (i % 2 === 1) {
+      divider.classList.add('skew-divider--rev');
+    }
+    divider.setAttribute('aria-hidden', 'true');
+
+    const wedge = document.createElement('div');
+    wedge.className = 'skew-divider-wedge';
+    divider.appendChild(wedge);
+
+    // If inserting before the footer and a scroll cue sits before footer, place divider before cue
+    if (next === footer && scrollCue && scrollCue.parentNode === footer.parentNode) {
+      footer.parentNode.insertBefore(divider, scrollCue);
+    } else {
+      next.parentNode.insertBefore(divider, next);
+    }
+
+    dividers.push(divider);
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) {
+    dividers.forEach((d) => d.style.setProperty('--skew-p', '1'));
+    return;
+  }
+
+  let ticking = false;
+
+  function updateSkewBoundaries() {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const startY = vh * 0.96; // Enters viewport -> maximally tilted diagonal edge
+    const endY = vh * 0.24;   // Upper viewport -> perfectly straight horizontal edge
+    const span = Math.max(1, startY - endY);
+
+    for (let i = 0; i < dividers.length; i++) {
+      const divider = dividers[i];
+      const rect = divider.getBoundingClientRect();
+      // Linear progress clamped [0, 1], naturally reverses when scrolling upward
+      const raw = (startY - rect.top) / span;
+      const p = Math.max(0, Math.min(1, raw));
+      // Smooth ease-out curve for organic, tactile flattening
+      const eased = 1 - Math.pow(1 - p, 2);
+      divider.style.setProperty('--skew-p', eased.toFixed(4));
+    }
+
+    ticking = false;
+  }
+
+  function requestUpdate() {
+    if (!ticking) {
+      window.requestAnimationFrame(updateSkewBoundaries);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate, { passive: true });
+  window.addEventListener('load', updateSkewBoundaries);
+  updateSkewBoundaries();
+})();
