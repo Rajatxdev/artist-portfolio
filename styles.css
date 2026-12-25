@@ -1787,3 +1787,162 @@ button, input, select, textarea {
     opacity: 1;
   }
 }
+
+/* ==========================================================================
+   Contrasting Section Surfaces (Warm Alabaster <-> Deep Obsidian)
+   Matches the screenshot's stark editorial light/dark alternation.
+   Theme toggle smoothly inverts the pair so contrast is always crisp.
+   ========================================================================== */
+.surface-a,
+.surface-b {
+  position: relative;
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.45s var(--ease), color 0.45s var(--ease);
+}
+
+/* Light theme: A = Warm Paper White, B = Deep Obsidian */
+.surface-a {
+  --bg: #f6f5f2;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eceae4;
+  --ink: #111110;
+  --ink-secondary: #4e4d49;
+  --ink-muted: #787670;
+  --line: rgba(17, 17, 16, 0.12);
+  --line-strong: rgba(17, 17, 16, 0.28);
+  --accent: #111110;
+  --accent-contrast: #f6f5f2;
+}
+
+.surface-b {
+  --bg: #0c0c0b;
+  --bg-elevated: #151513;
+  --bg-subtle: #1c1c19;
+  --ink: #f3f2ed;
+  --ink-secondary: #b9b7af;
+  --ink-muted: #82807a;
+  --line: rgba(243, 242, 237, 0.14);
+  --line-strong: rgba(243, 242, 237, 0.32);
+  --accent: #f3f2ed;
+  --accent-contrast: #0c0c0b;
+}
+
+/* Dark theme: smoothly flips the alternation */
+[data-theme="dark"] .surface-a {
+  --bg: #0c0c0b;
+  --bg-elevated: #151513;
+  --bg-subtle: #1c1c19;
+  --ink: #f3f2ed;
+  --ink-secondary: #b9b7af;
+  --ink-muted: #82807a;
+  --line: rgba(243, 242, 237, 0.14);
+  --line-strong: rgba(243, 242, 237, 0.32);
+  --accent: #f3f2ed;
+  --accent-contrast: #0c0c0b;
+}
+
+[data-theme="dark"] .surface-b {
+  --bg: #f6f5f2;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eceae4;
+  --ink: #111110;
+  --ink-secondary: #4e4d49;
+  --ink-muted: #787670;
+  --line: rgba(17, 17, 16, 0.12);
+  --line-strong: rgba(17, 17, 16, 0.28);
+  --accent: #111110;
+  --accent-contrast: #f6f5f2;
+}
+
+/* Keep divider boundaries razor-clean with zero border lines */
+.skew-divider + .section-bordered,
+.skew-divider + .site-footer,
+.skew-divider + .scroll-next-cue,
+.page-hero.surface-a,
+.page-hero.surface-b {
+  border-top: none;
+  border-bottom: none;
+}
+
+/* Preserve generous breathing room on sections that used padding-top: 0 */
+.section.surface-a[style*="padding-top: 0"],
+.section.surface-b[style*="padding-top: 0"] {
+  padding-top: 20px !important;
+}
+
+.section.surface-a[style*="padding-bottom: 0"],
+.section.surface-b[style*="padding-bottom: 0"] {
+  padding-bottom: 40px !important;
+}
+
+/* ==========================================================================
+   Scroll-Driven Skew-to-Straight Section Boundary
+   ONLY the boundary animates — section content remains completely upright.
+   No negative margins, no gaps, no overlaps, no layout shifts.
+   ========================================================================== */
+.skew-divider {
+  position: relative;
+  width: 100%;
+  height: clamp(46px, 11vw, 112px);
+  background-color: var(--next-bg);
+  overflow: hidden;
+  pointer-events: none;
+  flex-shrink: 0;
+  --skew-p: 0;
+}
+
+.skew-divider-wedge {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -1px;
+  bottom: -1px;
+  background-color: var(--prev-bg);
+  clip-path: polygon(0% 0%, 100% 0%, 100% calc(var(--skew-p) * 100%), 0% 100%);
+  will-change: clip-path;
+}
+
+.skew-divider--rev .skew-divider-wedge {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% calc(var(--skew-p) * 100%));
+}
+
+/* Color pairings driven by current theme */
+.skew-divider--a-to-b {
+  --prev-bg: #f6f5f2;
+  --next-bg: #0c0c0b;
+}
+
+.skew-divider--b-to-a {
+  --prev-bg: #0c0c0b;
+  --next-bg: #f6f5f2;
+}
+
+[data-theme="dark"] .skew-divider--a-to-b {
+  --prev-bg: #0c0c0b;
+  --next-bg: #f6f5f2;
+}
+
+[data-theme="dark"] .skew-divider--b-to-a {
+  --prev-bg: #f6f5f2;
+  --next-bg: #0c0c0b;
+}
+
+/* Cleanly match scroll cue surface with footer transition */
+.scroll-next-cue.surface-a,
+.scroll-next-cue.surface-b {
+  border-top: none;
+  padding-top: 32px;
+  padding-bottom: 36px;
+}
+
+/* Ensure social app icons remain crisp inside obsidian dark sections */
+.surface-b .social-connect-card,
+[data-theme="dark"] .surface-a .social-connect-card {
+  background-color: var(--bg-elevated);
+}
+
+.surface-b .idea-item,
+[data-theme="dark"] .surface-a .idea-item {
+  background-color: var(--bg);
+}
